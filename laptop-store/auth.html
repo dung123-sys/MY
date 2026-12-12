@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập &amp; Đăng ký — LapZone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+    <div class="portal-bar">
+        <div class="container portal-bar-inner">
+            <span class="portal-note">Bạn đang ở khu vực Khách hàng</span>
+            <div class="portal-switch" role="navigation" aria-label="Chuyển phân khu">
+                <a href="index.html" class="portal-pill active">🛍️ Khu vực Khách hàng</a>
+                <a href="admin.html" class="portal-pill">🛡️ Khu vực Quản trị viên</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">LZ</span>
+                <span class="logo-text">Lap<span>Zone</span></span>
+            </a>
+            <a href="index.html" class="btn btn-outline btn-sm">← Quay lại cửa hàng</a>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-bg-orb orb-1" aria-hidden="true"></div>
+        <div class="auth-bg-orb orb-2" aria-hidden="true"></div>
+
+        <section class="auth-wrapper">
+            <div class="auth-promo">
+                <span class="badge">Thành viên LapZone</span>
+                <h1>Ưu đãi đặc quyền dành riêng cho bạn.</h1>
+                <p>
+                    Đăng nhập hoặc tạo tài khoản để theo dõi đơn hàng, lưu cấu hình yêu thích và nhận ngay mã giảm giá thành viên <strong>LAPTOP10</strong>.
+                </p>
+                <ul class="auth-perks">
+                    <li><span>✓</span> Giảm thêm đến 10% cho đơn hàng đầu tiên</li>
+                    <li><span>✓</span> Bảo hành điện tử &amp; tra cứu lịch sử sửa chữa</li>
+                    <li><span>✓</span> Thanh toán nhanh với thông tin đã lưu</li>
+                </ul>
+                <div class="auth-demo-box">
+                    <small>Tài khoản dùng thử nhanh:</small>
+                    <div><code>demo@lapzone.vn</code> / <code>123456</code></div>
+                    <button type="button" class="btn btn-outline btn-sm" id="fillDemoBtn">
+              Điền tài khoản mẫu
+            </button>
+                </div>
+            </div>
+
+            <div class="auth-card">
+                <div class="role-split-bar">
+                    <span class="role-split-pill active">🛍️ Khách hàng</span>
+                    <a href="admin.html" class="role-split-pill">🛡️ Quản trị viên →</a>
+                </div>
+
+                <div class="auth-tabs" role="tablist">
+                    <div class="auth-tab-indicator" id="tabIndicator"></div>
+                    <button type="button" class="auth-tab active" id="loginTabBtn" data-tab="login" role="tab" aria-selected="true">
+              Đăng nhập
+            </button>
+                    <button type="button" class="auth-tab" id="registerTabBtn" data-tab="register" role="tab" aria-selected="false">
+              Đăng ký
+            </button>
+                </div>
+
+                <div class="auth-alert" id="authAlert" hidden></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active" novalidate>
+                    <label>
+              Email hoặc Số điện thoại
+              <input
+                type="text"
+                name="identifier"
+                id="loginIdentifier"
+                required
+                placeholder="demo@lapzone.vn hoặc 0901234567"
+              />
+            </label>
+
+                    <label>
+              Mật khẩu
+              <div class="password-field">
+                <input
+                  type="password"
+                  name="password"
+                  id="loginPassword"
+                  required
+                  placeholder="Nhập mật khẩu"
+                />
+                <button type="button" class="toggle-pw" data-target="loginPassword" aria-label="Hiện/ẩn mật khẩu">
+                  👁
+                </button>
+              </div>
+            </label>
+
+                    <div class="auth-options">
+                        <label class="checkbox-inline">
+                <input type="checkbox" name="remember" checked />
+                <span>Ghi nhớ đăng nhập</span>
+              </label>
+                        <button type="button" class="link-btn" id="forgotPwBtn">Quên mật khẩu?</button>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Đăng nhập ngay</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form" novalidate hidden>
+                    <label>
+              Họ và tên
+              <input type="text" name="fullName" required placeholder="Nguyễn Văn A" />
+            </label>
+
+                    <div class="form-row-2">
+                        <label>
+                Email
+                <input type="email" name="email" required placeholder="email@example.com" />
+              </label>
+                        <label>
+                Số điện thoại
+                <input type="tel" name="phone" required placeholder="0901 234 567" />
+              </label>
+                    </div>
+
+                    <label>
+              Mật khẩu (tối thiểu 6 ký tự)
+              <div class="password-field">
+                <input
+                  type="password"
+                  name="password"
+                  id="regPassword"
+                  required
+                  minlength="6"
+                  placeholder="Tạo mật khẩu"
+                />
+                <button type="button" class="toggle-pw" data-target="regPassword" aria-label="Hiện/ẩn mật khẩu">
+                  👁
+                </button>
+              </div>
+            </label>
+
+                    <label>
+              Xác nhận mật khẩu
+              <div class="password-field">
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  id="regConfirmPassword"
+                  required
+                  placeholder="Nhập lại mật khẩu"
+                />
+                <button
+                  type="button"
+                  class="toggle-pw"
+                  data-target="regConfirmPassword"
+                  aria-label="Hiện/ẩn mật khẩu"
+                >
+                  👁
+                </button>
+              </div>
+            </label>
+
+                    <label class="checkbox-inline">
+              <input type="checkbox" id="agreeTerms" checked required />
+              <span>Tôi đồng ý với Điều khoản dịch vụ &amp; Chính sách bảo mật</span>
+            </label>
+
+                    <button type="submit" class="btn btn-primary btn-full">Tạo tài khoản</button>
+                </form>
+
+                <div class="auth-divider"><span>hoặc tiếp tục với</span></div>
+
+                <div class="social-auth">
+                    <button type="button" class="btn btn-outline social-btn" data-provider="Google">
+              <span>G</span> Google
+            </button>
+                    <button type="button" class="btn btn-outline social-btn" data-provider="Facebook">
+              <span>f</span> Facebook
+            </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

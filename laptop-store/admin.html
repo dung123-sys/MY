@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản trị hệ thống — LapZone Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/rapidapi-laptops.js" defer></script>
+    <script src="./js/store-data.js" defer></script>
+    <script src="./js/admin.js" defer></script>
+</head>
+
+<body class="admin-body">
+    <!-- Admin Login Gate -->
+    <section id="adminLoginView" class="admin-login-view">
+        <div class="portal-bar portal-bar-overlay">
+            <div class="container portal-bar-inner">
+                <span class="portal-note">Bạn đang ở khu vực Quản trị viên</span>
+                <div class="portal-switch" role="navigation" aria-label="Chuyển phân khu">
+                    <a href="index.html" class="portal-pill">🛍️ Khu vực Khách hàng</a>
+                    <a href="admin.html" class="portal-pill active">🛡️ Khu vực Quản trị viên</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-bg-orb orb-1" aria-hidden="true"></div>
+        <div class="auth-bg-orb orb-2" aria-hidden="true"></div>
+
+        <div class="admin-login-card">
+            <div class="admin-lock-badge" aria-hidden="true">🛡️</div>
+            <div class="logo" style="justify-content: center; margin-bottom: 0.4rem">
+                <span class="logo-icon">LZ</span>
+                <span class="logo-text">Lap<span>Zone</span> Admin</span>
+            </div>
+            <p class="admin-login-sub">Khu vực quản trị nội bộ — Vui lòng đăng nhập bằng tài khoản được cấp.</p>
+
+            <div id="adminLoginAlert" class="auth-alert error" hidden></div>
+
+            <form id="adminLoginForm" class="auth-form active" novalidate>
+                <label>
+            Email quản trị
+            <input
+              type="email"
+              id="adminEmailInput"
+              autocomplete="username"
+              required
+              placeholder="Nhập email quản trị"
+            />
+          </label>
+
+                <label>
+            Mật khẩu
+            <div class="password-field">
+              <input
+                type="password"
+                id="adminPasswordInput"
+                autocomplete="current-password"
+                required
+                placeholder="Nhập mật khẩu quản trị"
+              />
+              <button type="button" class="toggle-pw" id="toggleAdminPw" aria-label="Hiện/ẩn mật khẩu">
+                👁
+              </button>
+            </div>
+          </label>
+
+                <label class="checkbox-inline">
+            <input type="checkbox" id="adminRemember" />
+            <span>Duy trì phiên đăng nhập trên trình duyệt này</span>
+          </label>
+
+                <button type="submit" class="btn btn-primary btn-full">Đăng nhập Quản trị</button>
+            </form>
+
+            <div class="admin-login-footer">
+                <a href="index.html">← Quay lại phần Khách hàng</a>
+                <span>•</span>
+                <a href="auth.html">Đăng nhập Khách hàng</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboardView" class="admin-shell" hidden>
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">LZ</span>
+                    <span class="logo-text" style="color: #fff">Lap<span>Zone</span></span>
+                </a>
+                <span class="admin-role-tag">ADMIN</span>
+            </div>
+
+            <nav class="admin-nav" id="adminNav" aria-label="Menu quản trị">
+                <button type="button" class="admin-nav-btn active" data-tab="overview">
+            <span>📊</span> Tổng quan
+          </button>
+                <button type="button" class="admin-nav-btn" data-tab="products">
+            <span>💻</span> Sản phẩm <em class="nav-count" id="navProductCount">0</em>
+          </button>
+                <button type="button" class="admin-nav-btn" data-tab="orders">
+            <span>📦</span> Đơn hàng <em class="nav-count" id="navOrderCount">0</em>
+          </button>
+                <button type="button" class="admin-nav-btn" data-tab="customers">
+            <span>👥</span> Khách hàng
+          </button>
+                <button type="button" class="admin-nav-btn" data-tab="security">
+            <span>🔐</span> Đổi mật khẩu
+          </button>
+            </nav>
+
+            <div class="admin-sidebar-foot">
+                <a href="index.html" class="btn btn-outline btn-sm btn-full">Xem cửa hàng ↗</a>
+                <button type="button" class="btn btn-danger-outline btn-sm btn-full" id="adminLogoutBtn">
+            Đăng xuất
+          </button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div>
+                    <h1 id="adminPageTitle">Tổng quan hệ thống</h1>
+                    <p class="admin-topbar-sub">Theo dõi doanh thu, kho laptop và đơn hàng LapZone</p>
+                </div>
+                <div class="admin-profile-pill">
+                    <span class="user-avatar">A</span>
+                    <span>Quản trị viên</span>
+                </div>
+            </header>
+
+            <!-- Tab: Overview -->
+            <section id="tab-overview" class="admin-tab-panel active">
+                <div class="kpi-grid" id="kpiGrid"></div>
+
+                <div class="overview-grid">
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h3>Đơn hàng mới nhất</h3>
+                            <button type="button" class="link-btn" id="jumpOrdersBtn">Xem tất cả →</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Mã đơn</th>
+                                        <th>Khách hàng</th>
+                                        <th>Tổng tiền</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h3>Phân bổ danh mục Laptop</h3>
+                        </div>
+                        <div id="categoryBars" class="cat-bar-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Products -->
+            <section id="tab-products" class="admin-tab-panel" hidden>
+                <div class="panel-card">
+                    <div class="admin-toolbar">
+                        <div class="toolbar-left">
+                            <input type="search" id="adminProductSearch" placeholder="Tìm tên laptop, hãng, CPU..." />
+                            <select id="adminCategoryFilter">
+                  <option value="all">Tất cả danh mục</option>
+                  <option value="gaming">Gaming</option>
+                  <option value="office">Văn phòng</option>
+                  <option value="creator">Đồ họa</option>
+                  <option value="ultrabook">Mỏng nhẹ</option>
+                </select>
+                        </div>
+                        <div class="toolbar-right">
+                            <button type="button" class="btn btn-outline btn-sm" id="resetCatalogBtn">
+                  Khôi phục gốc
+                </button>
+                            <button type="button" class="btn btn-primary btn-sm" id="addProductBtn">
+                  + Thêm laptop mới
+                </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Laptop</th>
+                                    <th>Hãng</th>
+                                    <th>Danh mục</th>
+                                    <th>Cấu hình</th>
+                                    <th>Giá bán</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Orders -->
+            <section id="tab-orders" class="admin-tab-panel" hidden>
+                <div class="panel-card">
+                    <div class="admin-toolbar">
+                        <div class="filter-bar" id="orderStatusFilter" style="margin: 0">
+                            <button type="button" class="filter-btn active" data-status="all">Tất cả</button>
+                            <button type="button" class="filter-btn" data-status="Chờ xác nhận">Chờ xác nhận</button>
+                            <button type="button" class="filter-btn" data-status="Đang giao">Đang giao</button>
+                            <button type="button" class="filter-btn" data-status="Hoàn thành">Hoàn thành</button>
+                            <button type="button" class="filter-btn" data-status="Đã hủy">Đã hủy</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Khách hàng</th>
+                                    <th>Thanh toán</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th>Chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOrdersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Customers -->
+            <section id="tab-customers" class="admin-tab-panel" hidden>
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h3>Danh sách khách hàng đã đăng ký</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Họ và tên</th>
+                                    <th>Email</th>
+                                    <th>Số điện thoại</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminCustomersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Security -->
+            <section id="tab-security" class="admin-tab-panel" hidden>
+                <div class="panel-card" style="max-width: 520px">
+                    <div class="panel-head">
+                        <h3>Đổi mật khẩu quản trị viên</h3>
+                    </div>
+                    <div id="securityAlert" class="auth-alert" hidden></div>
+                    <form id="changeAdminPwForm" class="checkout-form" style="margin-top: 0.5rem">
+                        <label>
+                Mật khẩu hiện tại
+                <input type="password" name="currentPw" required placeholder="Nhập mật khẩu hiện tại" />
+              </label>
+                        <label>
+                Mật khẩu mới (tối thiểu 6 ký tự)
+                <input type="password" name="newPw" required minlength="6" placeholder="Nhập mật khẩu mới" />
+              </label>
+                        <label>
+                Xác nhận mật khẩu mới
+                <input type="password" name="confirmPw" required placeholder="Nhập lại mật khẩu mới" />
+              </label>
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap">
+                            <button type="submit" class="btn btn-primary">Lưu mật khẩu mới</button>
+                            <button type="button" class="btn btn-outline" id="resetAdminPwBtn">
+                  Khôi phục mật khẩu cấp ban đầu
+                </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Add/Edit Modal -->
+    <div class="modal-backdrop" id="productModal" aria-hidden="true">
+        <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+            <button class="modal-close" id="closeProductModalBtn" aria-label="Đóng">&times;</button>
+            <h3 id="productModalTitle" style="margin-top: 0">Thêm laptop mới</h3>
+
+            <form id="productForm" class="checkout-form">
+                <input type="hidden" id="prodId" />
+                <div class="form-row-2">
+                    <label>
+              Tên laptop
+              <input type="text" id="prodName" required placeholder="VD: ASUS Zenbook 14 OLED" />
+            </label>
+                    <label>
+              Hãng sản xuất
+              <input type="text" id="prodBrand" required placeholder="Apple, ASUS, Dell..." />
+            </label>
+                </div>
+
+                <div class="form-row-2">
+                    <label>
+              Danh mục
+              <select id="prodCategory" required>
+                <option value="gaming">Gaming</option>
+                <option value="office">Văn phòng</option>
+                <option value="creator">Đồ họa</option>
+                <option value="ultrabook">Mỏng nhẹ</option>
+              </select>
+            </label>
+                    <label>
+              Trọng lượng
+              <input type="text" id="prodWeight" required placeholder="1.35 kg" />
+            </label>
+                </div>
+
+                <div class="form-row-2">
+                    <label>
+              Giá bán (VNĐ)
+              <input type="number" id="prodPrice" required min="1000000" step="10000" placeholder="25990000" />
+            </label>
+                    <label>
+              Giá gốc (VNĐ)
+              <input type="number" id="prodOldPrice" required min="1000000" step="10000" placeholder="28990000" />
+            </label>
+                </div>
+
+                <div class="form-row-2">
+                    <label>
+              CPU
+              <input type="text" id="prodCpu" required placeholder="Intel Core Ultra 7 155H" />
+            </label>
+                    <label>
+              RAM
+              <input type="text" id="prodRam" required placeholder="16GB DDR5" />
+            </label>
+                </div>
+
+                <div class="form-row-2">
+                    <label>
+              Ổ cứng
+              <input type="text" id="prodStorage" required placeholder="512GB NVMe SSD" />
+            </label>
+                    <label>
+              Màn hình
+              <input type="text" id="prodScreen" required placeholder='14" 2.8K OLED 120Hz' />
+            </label>
+                </div>
+
+                <label>
+            Card đồ họa (GPU)
+            <input type="text" id="prodGpu" required placeholder="RTX 4060 8GB / Intel Arc Graphics" />
+          </label>
+
+                <button type="submit" class="btn btn-primary btn-full">Lưu sản phẩm</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal-backdrop" id="orderDetailModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+            <button class="modal-close" id="closeOrderModalBtn" aria-label="Đóng">&times;</button>
+            <div id="orderModalContent"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

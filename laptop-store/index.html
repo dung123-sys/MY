@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LapZone — Cửa Hàng Laptop Chính Hãng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/gemini-chat.css" />
+    <script src="./js/rapidapi-laptops.js" defer></script>
+    <script src="./js/smartphones-api.js" defer></script>
+    <script src="./js/store-data.js" defer></script>
+    <script src="./js/script.js" defer></script>
+    <script src="./js/gemini-chat.js" defer></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#top" class="logo">
+                <span class="logo-icon">LZ</span>
+                <span class="logo-text">Lap<span>Zone</span></span>
+            </a>
+
+            <nav class="nav" aria-label="Điều hướng chính">
+                <a href="#top">Trang chủ</a>
+                <a href="#vouchers">Voucher</a>
+                <a href="#products">Sản phẩm</a>
+                <a href="#benefits">Chính sách</a>
+                <a href="#contact">Liên hệ</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="search" id="searchInput" placeholder="Tìm laptop, CPU, hãng..." aria-label="Tìm kiếm laptop" />
+                </div>
+                <div id="authActions" class="auth-actions">
+                    <a href="auth.html" class="btn btn-outline btn-sm auth-btn">Đăng nhập</a>
+                </div>
+                <button class="cart-btn" id="openCartBtn" aria-label="Mở giỏ hàng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span>Giỏ hàng</span>
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="badge">Ưu đãi mùa tựu trường — Giảm đến 15%</span>
+                    <h1>Hiệu năng đỉnh cao.<br />Sẵn sàng cho mọi tác vụ.</h1>
+                    <p>
+                        Khám phá bộ sưu tập laptop chính hãng từ Apple, Dell, ASUS, Lenovo và MSI. Bảo hành 24 tháng, trả góp 0% và giao nhanh trong 2 giờ.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#products" class="btn btn-primary">Mua sắm ngay</a>
+                        <button class="btn btn-outline" id="copyPromoBtn" type="button">
+                Mã giảm 10%: <strong>LAPTOP10</strong>
+              </button>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card" id="heroShowcase" role="button" tabindex="0" aria-label="Xem chi tiết sản phẩm nổi bật">
+                        <div class="hero-showcase-img-wrap">
+                            <img src="https://m.media-amazon.com/images/I/610zf7PQUwL._AC_UY654_FMwebp_QL65_.jpg" alt="HP 17.3 Intel Core 5 10-Core" class="hero-laptop-img" />
+                        </div>
+                        <div class="hero-float-stat">
+                            <span>100% Chính hãng</span>
+                            <strong>Đổi mới 15 ngày</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits" id="benefits">
+            <div class="container benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🚚</div>
+                    <div>
+                        <h3>Giao hàng hỏa tốc</h3>
+                        <p>Miễn phí nội thành trong 2 giờ</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🛡️</div>
+                    <div>
+                        <h3>Bảo hành 24 tháng</h3>
+                        <p>Chính hãng toàn quốc, hỗ trợ 1-1</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💳</div>
+                    <div>
+                        <h3>Trả góp 0% lãi suất</h3>
+                        <p>Duyệt hồ sơ nhanh qua thẻ & CCCD</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎁</div>
+                    <div>
+                        <h3>Quà tặng kèm</h3>
+                        <p>Balo chống sốc + chuột không dây</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Danh mục Laptop nổi bật</h2>
+                        <p class="section-sub">Lựa chọn cấu hình phù hợp với nhu cầu học tập, làm việc và giải trí</p>
+                    </div>
+
+                    <div class="sort-wrap">
+                        <label for="sortSelect">Sắp xếp:</label>
+                        <select id="sortSelect">
+                <option value="featured">Nổi bật</option>
+                <option value="price-asc">Giá: Thấp đến Cao</option>
+                <option value="price-desc">Giá: Cao đến Thấp</option>
+              </select>
+                    </div>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="filter-bar" id="filterBar" role="tablist" aria-label="Lọc theo nhu cầu">
+                    <button class="filter-btn active" data-category="all" type="button">Tất cả</button>
+                    <button class="filter-btn" data-category="gaming" type="button">Gaming</button>
+                    <button class="filter-btn" data-category="office" type="button">Văn phòng</button>
+                    <button class="filter-btn" data-category="creator" type="button">Đồ họa</button>
+                    <button class="filter-btn" data-category="ultrabook" type="button">Mỏng nhẹ</button>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+        </section>
+
+        <!-- Vouchers Section -->
+        <section class="vouchers-section" id="vouchers">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 1.15rem">
+                    <div>
+                        <h2>🎟️ Kho Voucher Ưu Đãi</h2>
+                        <p class="section-sub">Lưu hoặc áp dụng nhanh mã giảm giá vào giỏ hàng của bạn</p>
+                    </div>
+                </div>
+                <div class="voucher-grid" id="voucherGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container footer-grid">
+            <div>
+                <a href="#top" class="logo footer-logo">
+                    <span class="logo-icon">LZ</span>
+                    <span class="logo-text">Lap<span>Zone</span></span>
+                </a>
+                <p class="footer-desc">
+                    Hệ thống bán lẻ laptop chính hãng uy tín, cung cấp giải pháp công nghệ cho sinh viên, dân văn phòng và game thủ.
+                </p>
+            </div>
+
+            <div>
+                <h4>Liên kết nhanh</h4>
+                <ul>
+                    <li><a href="#products" data-footer-category="gaming">Laptop Gaming</a></li>
+                    <li><a href="#products" data-footer-category="office">Laptop Văn phòng</a></li>
+                    <li><a href="#vouchers">Kho Voucher ưu đãi</a></li>
+                    <li><a href="#benefits">Chính sách bảo hành</a></li>
+                    <li><a href="auth.html">Tài khoản Khách hàng</a></li>
+                    <li><a href="admin.html">Cổng Quản trị viên</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Liên hệ</h4>
+                <ul>
+                    <li>Hotline: 1900 6868</li>
+                    <li>Email: support@lapzone.vn</li>
+                    <li>123 Nguyễn Văn Cừ, Q.5, TP.HCM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 LapZone. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Portal Role Bar (Bottom) -->
+    <div class="portal-bar portal-bar-bottom">
+        <div class="container portal-bar-inner">
+            <span class="portal-note">Hệ thống phân khu: Khách hàng &amp; Quản trị viên</span>
+            <div class="portal-switch" role="navigation" aria-label="Chuyển phân khu">
+                <a href="index.html" class="portal-pill active">🛍️ Khu vực Khách hàng</a>
+                <a href="admin.html" class="portal-pill">🛡️ Khu vực Quản trị viên</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+            <button class="modal-close" id="closeDetailBtn" aria-label="Đóng">&times;</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng">
+        <div class="drawer-header">
+            <h3>Giỏ hàng của bạn</h3>
+            <button class="modal-close" id="closeCartBtn" aria-label="Đóng giỏ hàng">&times;</button>
+        </div>
+
+        <div class="drawer-body" id="cartItems"></div>
+
+        <div class="drawer-footer">
+            <div class="voucher-quick-wrap">
+                <span class="voucher-quick-label">🎟️ Chọn nhanh voucher:</span>
+                <div class="voucher-quick-list" id="cartVoucherList"></div>
+            </div>
+            <div class="promo-row">
+                <input type="text" id="promoInput" placeholder="Nhập mã (VD: LAPTOP10, VIP1TR)" />
+                <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Áp dụng</button>
+                <button type="button" class="btn btn-outline btn-sm" id="clearPromoBtn" hidden>Gỡ</button>
+            </div>
+            <p class="promo-msg" id="promoMsg"></p>
+
+            <div class="summary-line">
+                <span>Tạm tính</span>
+                <span id="cartSubtotal">0₫</span>
+            </div>
+            <div class="summary-line" id="discountRow" hidden>
+                <span>Giảm giá</span>
+                <span id="cartDiscount">-0₫</span>
+            </div>
+            <div class="summary-line total">
+                <span>Tổng cộng</span>
+                <span id="cartTotal">0₫</span>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">
+          Tiến hành đặt hàng
+        </button>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+        <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+            <button class="modal-close" id="closeCheckoutBtn" aria-label="Đóng">&times;</button>
+            <h3 id="checkoutTitle" style="margin-top: 0">Thanh toán &amp; Đặt hàng</h3>
+
+            <div class="checkout-summary-bar" id="checkoutSummaryBar">
+                <div>
+                    <span>Tổng thanh toán (<strong id="checkoutItemCount">0</strong> sản phẩm):</span>
+                    <div class="checkout-voucher-note" id="checkoutVoucherNote" hidden></div>
+                </div>
+                <strong class="checkout-total-price" id="checkoutTotalAmount">0₫</strong>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-row-2">
+                    <label>
+              Họ và tên
+              <input type="text" name="fullName" id="checkoutFullName" required placeholder="Nguyễn Văn A" />
+            </label>
+                    <label>
+              Số điện thoại
+              <input type="tel" name="phone" id="checkoutPhone" required placeholder="0901 234 567" />
+            </label>
+                </div>
+                <label>
+            Địa chỉ nhận hàng
+            <input type="text" name="address" required placeholder="Số nhà, đường, quận/huyện, tỉnh/thành" />
+          </label>
+
+                <div class="payment-section">
+                    <span class="payment-label">Chọn phương thức thanh toán</span>
+                    <div class="payment-methods" id="paymentMethods">
+                        <label class="payment-option active">
+                <input type="radio" name="payment" value="vietqr" checked />
+                <span class="pm-icon">🏦</span>
+                <span class="pm-info">
+                  <strong>Chuyển khoản VietQR <span class="pm-badge">Nhanh 24/7</span></strong>
+                  <small>Quét mã QR ngân hàng, tự động điền số tiền</small>
+                </span>
+              </label>
+
+                        <label class="payment-option">
+                <input type="radio" name="payment" value="momo" />
+                <span class="pm-icon">📱</span>
+                <span class="pm-info">
+                  <strong>Ví MoMo</strong>
+                  <small>Thanh toán nhanh qua ứng dụng MoMo</small>
+                </span>
+              </label>
+
+                        <label class="payment-option">
+                <input type="radio" name="payment" value="vnpay" />
+                <span class="pm-icon">💠</span>
+                <span class="pm-info">
+                  <strong>VNPay-QR / ZaloPay</strong>
+                  <small>Hỗ trợ 40+ ứng dụng ngân hàng &amp; ví điện tử</small>
+                </span>
+              </label>
+
+                        <label class="payment-option">
+                <input type="radio" name="payment" value="card" />
+                <span class="pm-icon">💳</span>
+                <span class="pm-info">
+                  <strong>Thẻ ATM / Visa / Mastercard</strong>
+                  <small>Thanh toán trực tuyến bảo mật 3D-Secure</small>
+                </span>
+              </label>
+
+                        <label class="payment-option">
+                <input type="radio" name="payment" value="installment" />
+                <span class="pm-icon">📅</span>
+                <span class="pm-info">
+                  <strong>Trả góp 0% lãi suất</strong>
+                  <small>Qua thẻ tín dụng hoặc Kredivo / Home PayLater</small>
+                </span>
+              </label>
+
+                        <label class="payment-option">
+                <input type="radio" name="payment" value="cod" />
+                <span class="pm-icon">🚚</span>
+                <span class="pm-info">
+                  <strong>Thanh toán khi nhận hàng (COD)</strong>
+                  <small>Kiểm tra máy nguyên seal trước khi trả tiền</small>
+                </span>
+              </label>
+                    </div>
+
+                    <div class="payment-details" id="paymentDetails"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Xác nhận đặt hàng</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
